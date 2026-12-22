@@ -897,8 +897,8 @@ Aplikace neobsahuje žádné reklamy, stahování souborů ani sběr osobních �
 <option value="52">Poloprázdniny 52</option>
 <!-- <option value="44">Sobota 44</option>
 <option value="45">Neděle 45</option> -->
-<!-- <option value="51">Prázdniny Všední den 51</option>
-<option value="47">Prázdniny Sobota 47</option>
+<option value="51">Prázdniny Všední den 51</option>
+<!-- <option value="47">Prázdniny Sobota 47</option>
 <option value="48">Prázdniny Neděle 48</option> -->
 </select> 
 
@@ -925,8 +925,8 @@ Před odesláním kontrolujte správnost GVD a číslo směny
     <option value="52">Poloprázdniny 52</option>
     <!-- <option value="44">Sobota 44</option>
     <option value="45">Neděle 45</option> -->
-    <!-- <option value="51">Prázdniny Všední den 51</option>
-    <option value="47">Prázdniny Sobota 47</option>
+    <option value="51">Prázdniny Všední den 51</option>
+    <!-- <option value="47">Prázdniny Sobota 47</option>
     <option value="48">Prázdniny Neděle 48</option>   -->
   </select>
 
@@ -1101,7 +1101,7 @@ if(admins.includes(userEmail)){
 
   loadTicker()
     
- const today = new Date()
+const today = new Date()
 const day = today.getDay()
 
 const todayKey =
@@ -1109,11 +1109,19 @@ const todayKey =
   String(today.getMonth() + 1).padStart(2, "0") + "-" +
   String(today.getDate()).padStart(2, "0")
 
+const isGvd51Day =
+  todayKey === "2026-12-23" ||
+  todayKey === "2026-12-28" ||
+  todayKey === "2026-12-29" ||
+  todayKey === "2026-12-30"
+
 const isGvd52Day =
   todayKey === "2026-10-29" ||
   todayKey === "2026-10-30"
 
-if (isGvd52Day) {
+if (isGvd51Day) {
+  selectedSheet = "51"
+} else if (isGvd52Day) {
   selectedSheet = "52"
 } else if (day === 0 || day === 6) {
   selectedSheet = "53"
